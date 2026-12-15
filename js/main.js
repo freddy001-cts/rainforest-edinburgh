@@ -419,7 +419,7 @@
   /* ---------- Reveals and the pause button ---------- */
 
   function setUpReveals() {
-    const targets = document.querySelectorAll('h2, #scene, .sign, .photo, .sticky, .hire, .diary, .hours, .board, .quote, .score, .facts li, .reach li, .form');
+    const targets = document.querySelectorAll('h2, #scene, .tile, .sign, .photo, .sticky, .hire, .diary, .hours, .board, .quote, .score, .facts li, .reach li, .form');
     const seen = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
