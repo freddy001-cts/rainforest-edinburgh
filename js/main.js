@@ -38,13 +38,14 @@
   function showOpeningStatus() {
     const now = edinburghNow();
     const row = document.querySelector(`#hours [data-day="${now.day}"]`);
+    if (!row) return;
     document.querySelectorAll('#hours .today').forEach((r) => r.classList.remove('today'));
     row.classList.add('today');
-    if (!diaryWorks) return;
+    const status = $('status');
+    if (!diaryWorks || !status) return;
     const { open, close } = row.dataset;
     const closedToday = closedDays.includes(now.date);
     const isOpen = !closedToday && now.time >= open && now.time < close;
-    const status = $('status');
     status.classList.toggle('open', isOpen);
     if (closedToday) status.textContent = 'Closed today';
     else if (isOpen) status.textContent = `Open now until ${sayTime(close)}`;
@@ -55,7 +56,7 @@
   /* ---------- Events diary ---------- */
 
   function showEvents() {
-    if (!diaryWorks) return;
+    if (!diaryWorks || !$('event-list')) return;
     const now = edinburghNow();
     const stamp = `${now.date}T${now.time}`;
     const isTime = (t) => !t || /^([01]\d|2[0-3]):[0-5]\d$/.test(t);
@@ -154,10 +155,13 @@
   let pendulums = [];
   function hangStrings() {
     const box = $('strings');
+    if (!box) return;
+    // Inner pages keep the left side clear for their heading
+    const from = Number(box.dataset.from || 0);
     const phone = innerWidth <= 760;
     const scale = phone ? 0.65 : 1;
     box.textContent = '';
-    pendulums = HANGING.filter((h) => !phone || h.phone).map((h, i) => {
+    pendulums = HANGING.filter((h) => h.x >= from && (!phone || h.phone)).map((h, i) => {
       const len = Math.min(h.len, phone ? 150 : 999) * scale;
       const el = document.createElement('div');
       el.className = 'string';
@@ -173,6 +177,7 @@
 
   function growGarland() {
     const vine = $('vine');
+    if (!vine) return;
     const total = vine.getTotalLength();
     const greens = ['#2f7a41', '#4f9a55', '#79b765', '#26643a'];
     const count = 96;
@@ -193,6 +198,7 @@
   let bulbs = [];
   function hangLights() {
     const wire = $('wire');
+    if (!wire) return;
     const total = wire.getTotalLength();
     const count = 37;
     bulbs = Array.from({ length: count }, (_, i) => {
@@ -209,6 +215,7 @@
   const CLOSING = 8.5 / 12; // 5.30pm as a fraction of 9am to 9pm
 
   function setEvening(t) {
+    if (!$('arc')) return;
     const angle = Math.PI * (1 - t);
     $('orb').setAttribute('transform', `translate(${400 + 350 * Math.cos(angle)} ${400 - 350 * Math.sin(angle)})`);
     $('orb').classList.toggle('day', t < CLOSING);
@@ -218,6 +225,7 @@
   }
 
   function updateEvening() {
+    if (!$('arc')) return;
     const r = $('arc').getBoundingClientRect();
     // 0 when the arc enters from below, 1 once it sits in the middle of the screen
     setEvening(clamp((innerHeight - r.top) / (innerHeight * 0.5 + r.height / 2), 0, 1));
@@ -226,6 +234,7 @@
   /* ---------- Falling leaves, the passing bird, the climbing vine ---------- */
 
   function dropLeaves() {
+    if (!$('drift')) return;
     const greens = ['#4f9a55', '#2f7a41', '#79b765'];
     const leaves = Array.from({ length: innerWidth > 760 ? 9 : 5 }, (_, i) => `
       <div class="fall" style="--x:${(i * 37 + 8) % 96}%;--s:${16 + (i * 7) % 12}px;--d:${13 + (i * 5) % 9}s;--wait:${2.5 + i * 1.9}s">
@@ -252,7 +261,7 @@
   }
 
   function climb() {
-    const done = clamp(scrollY / (root.scrollHeight - innerHeight), 0, 1);
+    const done = clamp(scrollY / Math.max(1, root.scrollHeight - innerHeight), 0, 1);
     stem.style.strokeDashoffset = 1.02 - done * 1.02;
     for (const s of sprigs) s.leaf.classList.toggle('out', done > s.at);
   }
@@ -317,15 +326,6 @@
     }
   }
 
-  // Castle and gardens sit further away, so they rise into place more slowly
-  const layers = [...document.querySelectorAll('#scene [data-depth]')];
-  function shiftScene() {
-    const r = $('scene').getBoundingClientRect();
-    if (r.top > innerHeight) return;
-    const left = clamp((r.bottom - innerHeight) / r.height, 0, 1);
-    for (const l of layers) l.style.transform = `translateY(${left * Number(l.dataset.depth) * 500}px)`;
-  }
-
   /* ---------- One frame loop for everything that keeps moving ---------- */
 
   const guide = { el: $('guide'), size: 0, x: -100, y: 200, vx: 0, vy: 0, face: 1, perch: null };
@@ -335,7 +335,7 @@
   let lastScroll = scrollY;
 
   function swingStrings(dt, time, scrolled) {
-    if ($('strings').getBoundingClientRect().bottom < 0) return;
+    if (!pendulums.length || $('strings').getBoundingClientRect().bottom < 0) return;
     for (const p of pendulums) {
       const wind = Math.sin(time * 0.9 + p.phase) * 0.35;
       const pull = (-1500 / p.len) * Math.sin(p.angle) - 0.9 * p.speed + wind;
@@ -382,7 +382,6 @@
   function onScroll() {
     updateEvening();
     shiftPhotos();
-    shiftScene();
     climb();
   }
 
@@ -402,11 +401,11 @@
 
   // Brushing past a string with the pointer pushes it
   function brush(e) {
-    if (!frame) return;
+    if (!frame || !pendulums.length) return;
     const box = $('strings').getBoundingClientRect();
     if (box.bottom < 0) return;
     // The logo sticker leans towards the pointer
-    if (e.pointerType === 'mouse') {
+    if (decal && e.pointerType === 'mouse') {
       decal.style.setProperty('--ry', `${(e.clientX / innerWidth - 0.5) * 22}deg`);
       decal.style.setProperty('--rx', `${(0.5 - e.clientY / innerHeight) * 16}deg`);
     }
@@ -420,7 +419,7 @@
   /* ---------- Reveals and the pause button ---------- */
 
   function setUpReveals() {
-    const targets = document.querySelectorAll('h2, .sign, .photo, .sticky, .hire, .diary, .hours');
+    const targets = document.querySelectorAll('h2, #scene, .sign, .photo, .sticky, .hire, .diary, .hours, .board, .quote, .score, .facts li, .reach li, .form');
     const seen = new IntersectionObserver((entries) => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
@@ -434,7 +433,14 @@
     });
   }
 
+  // On the map a bird keeps flying from the tram stop to the door
+  const scene = $('scene');
+  if (scene) {
+    $('scene-bird').insertAdjacentHTML('beforeend', `<g transform="translate(34 -62) scale(-.58 .58)">${bird(ORANGE).replace('<svg ', '<svg width="126" height="100" ')}</g>`);
+  }
+
   function setMotion(on) {
+    if (scene) scene[on ? 'unpauseAnimations' : 'pauseAnimations']();
     root.classList.toggle('still', !on);
     $('motion').textContent = on ? 'Pause animation' : 'Play animation';
     cancelAnimationFrame(frame);
@@ -444,7 +450,7 @@
       frame = requestAnimationFrame(tick);
       onScroll();
     } else {
-      [...photos, ...layers].forEach((el) => { el.style.transform = ''; });
+      photos.forEach((el) => { el.style.transform = ''; });
       pendulums.forEach((p) => { p.angle = 0; p.speed = 0; p.el.style.transform = ''; });
       setEvening(1);
     }
@@ -464,11 +470,67 @@
     if (flower) heading.append(flower);
   }
 
+  /* ---------- Enquiry and contact forms ---------- */
+
+  function setUpForm(form) {
+    const button = form.querySelector('[type="submit"]');
+    const status = form.querySelector('.form-status');
+    const label = button.textContent;
+    const date = form.elements.date;
+    if (date) date.min = edinburghNow().date;
+
+    const tell = (text, ok) => {
+      status.textContent = text;
+      status.className = `form-status ${ok ? 'sent' : 'failed'}`;
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); // the browser has already checked the required fields
+      const data = Object.fromEntries(new FormData(form));
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      status.textContent = '';
+      status.className = 'form-status';
+      const giveUp = new AbortController();
+      const timer = setTimeout(() => giveUp.abort(), 20000);
+      try {
+        const reply = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+          signal: giveUp.signal,
+        });
+        const result = await reply.json();
+        if (!reply.ok || String(result.success) !== 'true') throw new Error(result.message || reply.status);
+        form.reset();
+        tell('Thank you, your message is on its way to us. We’ll reply by email.', true);
+      } catch (error) {
+        console.error('Form not sent:', error);
+        // What they typed stays in the form, and can go by WhatsApp instead
+        tell('Sorry, that didn’t send. Please try again, or ', false);
+        const skip = (key) => key.startsWith('_');
+        const text = Object.entries(data).filter(([k, v]) => v && !skip(k)).map(([k, v]) => `${k}: ${v}`).join('\n');
+        const a = document.createElement('a');
+        a.href = `https://wa.me/447828260041?text=${encodeURIComponent(text)}`;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = 'send it on WhatsApp';
+        status.append(a, '.');
+      } finally {
+        clearTimeout(timer);
+        status.focus();
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+
   /* ---------- Start ---------- */
 
   showOpeningStatus();
   setInterval(showOpeningStatus, 60000);
   showEvents();
+  document.querySelectorAll('[data-form]').forEach(setUpForm);
   $('year').textContent = edinburghNow().date.slice(0, 4);
 
   document.querySelectorAll('h1, h2').forEach(splitHeading);
@@ -482,10 +544,17 @@
   setUpReveals();
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  setMotion(!reduced.matches);
+  // A visitor who pauses the animation keeps it paused on the other pages
+  const remember = (paused) => { try { sessionStorage.setItem('paused', paused); } catch { /* private mode */ } };
+  const wasPaused = () => { try { return sessionStorage.getItem('paused') === 'true'; } catch { return false; } };
+  setMotion(!reduced.matches && !wasPaused());
   reduced.addEventListener('change', () => setMotion(!reduced.matches));
   $('motion').hidden = false;
-  $('motion').addEventListener('click', () => setMotion(root.classList.contains('still')));
+  $('motion').addEventListener('click', () => {
+    const play = root.classList.contains('still');
+    remember(!play);
+    setMotion(play);
+  });
   addEventListener('pointermove', brush, { passive: true });
 
   let width = innerWidth;

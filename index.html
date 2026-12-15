@@ -3,15 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Rainforest Edinburgh | Coffee shop at 111 Rose Street</title>
-<meta name="description" content="Family-run coffee shop on Rose Street, Edinburgh. Coffee, matcha, soups, toasties and cakes, with almost all of the menu gluten free. Private gatherings until 9pm.">
+<title>The Rainforest Edinburgh | Coffee Shop on Rose Street</title>
+<meta name="description" content="Family-owned coffee shop at 111 Rose Street, Edinburgh. Coffee, matcha, toasties and cakes, with a mostly gluten-free menu. Private events until 9pm.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#1f5537">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="The Rainforest Edinburgh">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://freddy001-cts.github.io/rainforest-edinburgh/">
-<meta property="og:title" content="The Rainforest Edinburgh">
-<meta property="og:description" content="A little rainforest on Rose Street. Coffee, cakes, gluten-free food and private gatherings.">
+<meta property="og:title" content="The Rainforest Edinburgh | Coffee Shop on Rose Street">
+<meta property="og:description" content="Family-owned coffee shop at 111 Rose Street, Edinburgh. Coffee, matcha, toasties and cakes, with a mostly gluten-free menu. Private events until 9pm.">
 <meta property="og:image" content="https://freddy001-cts.github.io/rainforest-edinburgh/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.ico" sizes="any">
@@ -31,30 +32,90 @@
 <script src="js/main.js" defer></script>
 <script type="application/ld+json">
 {
-  "@context": "https://schema.org",
-  "@type": "CafeOrCoffeeShop",
-  "name": "The Rainforest Edinburgh",
-  "url": "https://rainforestedinburgh.com/",
-  "image": "https://rainforestedinburgh.com/assets/shopfront.webp",
-  "logo": "https://rainforestedinburgh.com/assets/icon-512.png",
-  "telephone": "+447828260041",
-  "email": "rfecafe@gmail.com",
-  "address": {
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "CafeOrCoffeeShop",
+   "@id": "https://rainforestedinburgh.com/#cafe",
+   "name": "The Rainforest Edinburgh",
+   "url": "https://rainforestedinburgh.com/",
+   "description": "Family-owned coffee shop on Rose Street in Edinburgh, with coffee, matcha, toasties, cakes and a mostly gluten-free menu.",
+   "image": [
+    "https://rainforestedinburgh.com/assets/shopfront.webp",
+    "https://rainforestedinburgh.com/assets/welcome.webp",
+    "https://rainforestedinburgh.com/assets/evening.webp"
+   ],
+   "logo": "https://rainforestedinburgh.com/assets/icon-512.png",
+   "telephone": "+447828260041",
+   "email": "rfecafe@gmail.com",
+   "priceRange": "£",
+   "currenciesAccepted": "GBP",
+   "servesCuisine": [
+    "Coffee",
+    "Breakfast",
+    "Lunch",
+    "Gluten free",
+    "Vegan"
+   ],
+   "hasMenu": "https://rainforestedinburgh.com/menu.html",
+   "hasMap": "https://share.google/HpHOFFXPjkCJVZhO6",
+   "address": {
     "@type": "PostalAddress",
     "streetAddress": "111 Rose Street",
     "addressLocality": "Edinburgh",
     "postalCode": "EH2 3DT",
     "addressCountry": "GB"
-  },
-  "geo": { "@type": "GeoCoordinates", "latitude": 55.9520867, "longitude": -3.2015777 },
-  "openingHoursSpecification": [
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"], "opens": "09:00", "closes": "17:30" },
-    { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "10:00", "closes": "16:00" }
-  ],
-  "sameAs": [
+   },
+   "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 55.9520867,
+    "longitude": -3.2015777
+   },
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+     ],
+     "opens": "09:00",
+     "closes": "17:30"
+    },
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": "Sunday",
+     "opens": "10:00",
+     "closes": "16:00"
+    }
+   ],
+   "sameAs": [
     "https://www.instagram.com/rainforestedinburgh/",
     "https://www.facebook.com/p/The-Rainforest-Edinburgh-61588071131872/"
-  ]
+   ]
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://rainforestedinburgh.com/#page",
+   "url": "https://rainforestedinburgh.com/",
+   "name": "The Rainforest Edinburgh | Coffee Shop on Rose Street",
+   "description": "Family-owned coffee shop at 111 Rose Street, Edinburgh. Coffee, matcha, toasties and cakes, with a mostly gluten-free menu. Private events until 9pm.",
+   "inLanguage": "en-GB",
+   "about": {
+    "@id": "https://rainforestedinburgh.com/#cafe"
+   }
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://rainforestedinburgh.com/#site",
+   "url": "https://rainforestedinburgh.com/",
+   "name": "The Rainforest Edinburgh",
+   "inLanguage": "en-GB"
+  }
+ ]
 }
 </script>
 </head>
@@ -80,22 +141,32 @@
       <path d="M44 84 116 194M116 84 44 194M62 170H98" stroke-width="5"/><path d="M8 78H152" stroke-width="10"/>
     </g>
   </symbol>
+  <symbol id="i-whatsapp" viewBox="0 0 24 24"><path fill="currentColor" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+  <symbol id="i-instagram" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/></g><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-facebook" viewBox="0 0 24 24"><path fill="currentColor" d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.4C10.6 2 9.5 4.3 9.5 6.4v2.1H7v4h2.5V22H14v-9.5h3l.5-4z"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 2.5 9.4 2l2 5-2.3 1.8c1 2.4 2.7 4.1 5.1 5.1l1.8-2.3 5 2-.5 2.800c-.3 1.800-1.600 3.600-3.500 3.600C9.500 20 4 14.500 4 7c0-2 .800-4 2.600-4.500Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.500" y="5" width="19" height="14" rx="2"/><path d="m3 6.500 9 7 9-7"/></g></symbol>
 </svg>
 
-<header class="fascia">
-  <a class="brand" href="#top" aria-label="Rainforest Coffee shop, back to top">
-    <span class="brand-name">Rainforest</span><span class="brand-sub">Coffee shop</span>
+<header class="fascia" id="top">
+  <a class="brand" href="./">
+    <span class="brand-name">Rainforest</span> <span class="brand-sub">Coffee shop</span>
   </a>
   <nav aria-label="Main">
-    <a href="#menu">Menu</a>
-    <a href="#events">Events</a>
-    <a href="#visit">Visit</a>
+    <a href="menu.html">Menu</a>
+    <a href="events.html">Events</a>
+    <a href="about.html">About us</a>
+    <a href="contact.html">Contact</a>
   </nav>
+  <div class="head-social">
+    <a href="https://www.instagram.com/rainforestedinburgh/" target="_blank" rel="noopener" aria-label="Instagram"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg></a>
+    <a href="https://www.facebook.com/p/The-Rainforest-Edinburgh-61588071131872/" target="_blank" rel="noopener" aria-label="Facebook"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg></a>
+  </div>
 </header>
 
 <main id="main">
 
-<section class="window" id="top" aria-labelledby="hero-title">
+<section class="window" aria-labelledby="hero-title">
   <svg class="garland" id="garland" viewBox="0 0 1440 130" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
     <path id="vine" d="M-10 22C90 74 200 84 330 34 450 78 590 86 720 30 850 84 990 80 1110 34 1240 84 1350 72 1450 20"/>
   </svg>
@@ -106,8 +177,8 @@
       <h1 id="hero-title">A little rainforest on Rose&nbsp;Street</h1>
       <p class="lede">Coffee, matcha, warm lunches and cakes, among the plants and paper hummingbirds. Almost all of our menu is gluten free.</p>
       <div class="actions">
-        <a class="btn" href="#visit">Find us</a>
-        <a class="btn btn-line" href="#events">Book a gathering</a>
+        <a class="btn" href="contact.html">Find us</a>
+        <a class="btn btn-line" href="events.html#enquire">Book a gathering</a>
       </div>
       <p class="status" id="status">Monday to Saturday 9am to 5.30pm, Sunday 10am to 4pm</p>
     </div>
@@ -126,12 +197,9 @@
 <section class="hello wrap" aria-labelledby="hello-title">
   <div class="hello-text">
     <h2 id="hello-title">Come in, there’s a table <svg class="perch" data-perch aria-hidden="true"><use href="#daisy"/></svg></h2>
-    <p>We’re a family-run coffee shop, one street back from Princes Street. Sit in under the hanging plants, take a chair outside and watch Rose Street go by, or grab something to take away.</p>
+    <p>We’re a family-owned coffee shop, one street back from Princes Street. Sit in under the hanging plants, take a chair outside and watch Rose Street go by, or grab something to take away.</p>
     <p>We buy organic where possible. The orangutan on the cake counter doesn’t share.</p>
-    <blockquote>
-      <p>Lovely family run coffee shop, super central with good food, coffee and service.</p>
-      <footer>Google review. <a href="https://share.google/HpHOFFXPjkCJVZhO6" target="_blank" rel="noopener">Read the rest on Google</a></footer>
-    </blockquote>
+    <div class="actions"><a class="btn btn-line" href="about.html">More about us</a></div>
   </div>
   <div class="photos">
     <figure class="photo photo-a"><img src="assets/welcome.webp" width="1000" height="1333" loading="lazy" alt="A café table with a chalkboard saying Welcome, a jug of pink flowers, green apples and a slice of chocolate cake"></figure>
@@ -143,7 +211,10 @@
   <div class="wrap">
     <div class="menu-head">
       <h2 id="menu-title">What’s on the menu <svg class="perch" data-perch aria-hidden="true"><use href="#daisy"/></svg></h2>
-      <p>Here’s some of what we make. The specials change, so have a look at the board when you come in.</p>
+      <div>
+        <p>Here’s some of what we make. The specials change, so have a look at the board when you come in.</p>
+        <div class="actions"><a class="btn" href="menu.html">See the menu and prices</a></div>
+      </div>
     </div>
     <div class="signs">
       <article class="sign ink-red">
@@ -199,10 +270,34 @@
   </div>
 </section>
 
+<section class="reviews" aria-labelledby="reviews-title">
+  <div class="wrap">
+    <div class="reviews-head">
+      <h2 id="reviews-title">What people say <svg class="perch" data-perch aria-hidden="true"><use href="#daisy"/></svg></h2>
+      <div class="score">
+        <p class="score-number">4.9</p>
+        <div>
+          <div class="stars" role="img" aria-label="4.9 out of 5 stars"><svg viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 17.900l-6.400 3.600L7 14.300l-5.300-5 7.200-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 17.900l-6.400 3.600L7 14.300l-5.300-5 7.200-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 17.900l-6.400 3.600L7 14.300l-5.300-5 7.200-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 17.900l-6.400 3.600L7 14.300l-5.300-5 7.200-.9z"/></svg><svg viewBox="0 0 24 24"><path d="M12 1.800l3.100 6.600 7.200.900-5.300 5 1.400 7.200L12 17.900l-6.400 3.600L7 14.300l-5.300-5 7.200-.9z"/></svg></div>
+          <p>133 Google reviews, December 2026</p>
+        </div>
+      </div>
+    </div>
+    <ul class="quotes" role="list">
+      <li class="quote"><blockquote><p>Lovely family run coffee shop, super central with good food, coffee and service.</p></blockquote><p class="who">Google review</p></li>
+      <li class="quote"><blockquote><p>It was so good I cried.</p></blockquote><p class="who">Schuyler, on our gluten-free croissant</p></li>
+      <li class="quote"><blockquote><p>Extremely underrated cafe, wish I had gone sooner!!!</p></blockquote><p class="who">Evrynomi</p></li>
+      <li class="quote"><blockquote><p>We came across for a quick coffee break but we will definitely come back.</p></blockquote><p class="who">B</p></li>
+      <li class="quote"><blockquote><p>They had an expansive menu, gluten free options, and vegan options.</p></blockquote><p class="who">Google review</p></li>
+    </ul>
+    <div class="actions">
+      <a class="btn" href="https://share.google/HpHOFFXPjkCJVZhO6" target="_blank" rel="noopener">Read our Google reviews</a>
+    </div>
+  </div>
+</section>
+
 <section class="events" id="events" aria-labelledby="events-title">
   <svg class="hedge" aria-hidden="true"><defs><pattern id="leaves" width="84" height="80" patternUnits="userSpaceOnUse"><g fill="#0d2415"><path d="M0 70C-6 40 6 22 14 8 24 26 28 46 18 70Z"/><path d="M20 70C24 46 42 34 58 30 56 48 46 62 34 70Z"/><path d="M48 70C48 44 58 22 70 2 82 24 86 46 78 70Z"/><path d="M0 80V58H84V80Z"/></g></pattern></defs><rect width="100%" height="70" fill="url(#leaves)"/></svg>
   <svg class="lights" id="lights" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><path id="wire" d="M-10 10C150 110 320 110 480 20 640 110 800 110 960 20 1120 110 1290 110 1450 10"/></svg>
-
   <div class="wrap">
     <div class="sky">
       <svg class="arc" id="arc" viewBox="-10 0 820 490" role="img" aria-label="A day at the café: open from 9am to 5.30pm, then private gatherings until 9pm">
@@ -217,30 +312,28 @@
         <p class="big">We close at 5.30pm. For your gathering, we can stay open until 9pm.</p>
       </div>
     </div>
-
     <div class="events-grid">
       <div class="photos">
         <figure class="photo photo-a"><img src="assets/evening.webp" width="1000" height="1329" loading="lazy" alt="The café at night, glowing green on Rose Street under strings of lights"></figure>
         <figure class="photo photo-b"><img src="assets/table.webp" width="760" height="950" loading="lazy" alt="A shared breakfast table covered in small plates"></figure>
       </div>
       <div class="events-info">
-      <div class="hire">
-        <h3>Book the Rainforest for yourselves</h3>
-        <p>We can host up to 20 people. Have a set menu or a buffet, or order from our usual menu. Bring your own bottle and play your own music over Bluetooth. Please book in advance.</p>
-        <div class="actions">
-          <a class="btn btn-sun" href="mailto:rfecafe@gmail.com?subject=Private%20gathering%20at%20the%20Rainforest&amp;body=Hello%2C%0A%0AI%27d%20like%20to%20ask%20about%20a%20private%20gathering.%0A%0ADate%3A%20%0AStart%20time%3A%20%0ANumber%20of%20guests%3A%20%0AMenu%20%28set%2C%20buffet%20or%20usual%29%3A%20%0ADietary%20needs%3A%20%0APhone%20number%3A%20%0A">Email about a date</a>
-          <a class="btn btn-line" href="tel:+447828260041">Call 07828 260041</a>
+        <div class="hire">
+          <h3>Book the Rainforest for yourselves</h3>
+          <p>We can host up to 20 people. Have a set menu or a buffet, or order from our usual menu. Bring your own bottle and play your own music over Bluetooth. Please book in advance.</p>
+          <div class="actions">
+            <a class="btn btn-sun" href="events.html#enquire">Send an enquiry</a>
+            <a class="btn btn-line" href="https://wa.me/447828260041" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp us</a>
+          </div>
         </div>
-      </div>
-
-      <div class="diary">
-        <h3>In the diary</h3>
-        <ul class="event-list" id="event-list" role="list" hidden></ul>
-        <div class="no-events" id="no-events">
-          <p>Follow us on Instagram to hear about upcoming events.</p>
-          <a href="https://www.instagram.com/rainforestedinburgh/" target="_blank" rel="noopener">Follow @rainforestedinburgh</a>
+        <div class="diary">
+          <h3>In the diary</h3>
+          <ul class="event-list" id="event-list" role="list" hidden></ul>
+          <div class="no-events" id="no-events">
+            <p>Follow us on Instagram to hear about upcoming events.</p>
+            <a href="https://www.instagram.com/rainforestedinburgh/" target="_blank" rel="noopener">Follow @rainforestedinburgh</a>
+          </div>
         </div>
-      </div>
       </div>
     </div>
   </div>
@@ -255,13 +348,8 @@
     <p class="where">One street back from Princes Street, just west of Frederick Street.</p>
     <div class="actions">
       <a class="btn" href="https://www.google.com/maps/dir/?api=1&amp;destination=The+Rainforest+Edinburgh%2C+111+Rose+Street%2C+Edinburgh+EH2+3DT" target="_blank" rel="noopener">Get directions</a>
+      <a class="btn btn-line" href="contact.html">Contact us</a>
     </div>
-    <ul class="contact" role="list">
-      <li><a href="tel:+447828260041">07828 260041</a></li>
-      <li><a href="mailto:rfecafe@gmail.com">rfecafe@gmail.com</a></li>
-      <li><a href="https://www.instagram.com/rainforestedinburgh/" target="_blank" rel="noopener">Instagram</a></li>
-      <li><a href="https://www.facebook.com/p/The-Rainforest-Edinburgh-61588071131872/" target="_blank" rel="noopener">Facebook</a></li>
-    </ul>
   </div>
 
   <table class="hours">
@@ -278,10 +366,14 @@
   </table>
 </section>
 
-  <svg class="scene" id="scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Drawing of the café on Rose Street, with Princes Street, its gardens and Edinburgh Castle behind it">
-  <g class="clouds" fill="#f6fbef"><path d="M180 120h150a26 26 0 0 0-6-51 44 44 0 0 0-82-12 34 34 0 0 0-54 16 24 24 0 0 0-8 47Z"/><path d="M1050 92h120a21 21 0 0 0-5-41 35 35 0 0 0-65-10 27 27 0 0 0-44 13 19 19 0 0 0-6 38Z"/></g>
-  <g data-depth=".22">
-  <path d="M330 420C400 360 420 300 470 268L520 240 560 246 600 226 700 222 760 236 800 232 850 262C890 300 930 350 1010 420Z" fill="#7f9f86"/>
+  <svg class="scene" id="scene" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map: the café is on Rose Street, between Castle Street and Frederick Street. George Street is one street north. Princes Street, its gardens and Edinburgh Castle are to the south.">
+  <rect width="1440" height="760" fill="#fffdf4"/>
+  <g fill="#cfe5bb"><rect x="-10" y="-10" width="98" height="76" rx="10"/><rect x="136" y="-10" width="364" height="76" rx="10"/><rect x="548" y="-10" width="364" height="76" rx="10"/><rect x="960" y="-10" width="364" height="76" rx="10"/><rect x="1372" y="-10" width="78" height="76" rx="10"/><rect x="-10" y="122" width="98" height="208" rx="10"/><rect x="136" y="122" width="364" height="208" rx="10"/><rect x="548" y="122" width="364" height="208" rx="10"/><rect x="960" y="122" width="364" height="208" rx="10"/><rect x="1372" y="122" width="78" height="208" rx="10"/><rect x="-10" y="386" width="98" height="60" rx="10"/><rect x="136" y="386" width="364" height="60" rx="10"/><rect x="548" y="386" width="364" height="60" rx="10"/><rect x="960" y="386" width="364" height="60" rx="10"/><rect x="1372" y="386" width="78" height="60" rx="10"/></g>
+  <rect y="530" width="1440" height="230" fill="#8cc47c"/>
+  <path class="rose" d="M0 358H1440" stroke="#f4cf1d" stroke-width="56"/>
+  <path d="M0 512H1440M0 522H1440" stroke="#b9ad94" stroke-width="2"/>
+  <g class="tree" style="--i:0"><path d="M700 572v28" stroke="#7a5a3c" stroke-width="5"/><circle cx="700" cy="572" r="18" fill="#2f7a41"/></g><g class="tree" style="--i:1"><path d="M210 580v34" stroke="#7a5a3c" stroke-width="5"/><circle cx="210" cy="580" r="24" fill="#3f8449"/></g><g class="tree" style="--i:2"><path d="M1090 585v34" stroke="#7a5a3c" stroke-width="5"/><circle cx="1090" cy="585" r="24" fill="#4f9a55"/></g><g class="tree" style="--i:3"><path d="M40 590v36" stroke="#7a5a3c" stroke-width="5"/><circle cx="40" cy="590" r="26" fill="#2f7a41"/></g><g class="tree" style="--i:4"><path d="M1420 590v34" stroke="#7a5a3c" stroke-width="5"/><circle cx="1420" cy="590" r="24" fill="#3f8449"/></g><g class="tree" style="--i:5"><path d="M375 600v36" stroke="#7a5a3c" stroke-width="5"/><circle cx="375" cy="600" r="26" fill="#4f9a55"/></g><g class="tree" style="--i:6"><path d="M1260 600v37" stroke="#7a5a3c" stroke-width="5"/><circle cx="1260" cy="600" r="27" fill="#2f7a41"/></g><g class="tree" style="--i:7"><path d="M1010 640v40" stroke="#7a5a3c" stroke-width="5"/><circle cx="1010" cy="640" r="30" fill="#3f8449"/></g><g class="tree" style="--i:8"><path d="M120 650v42" stroke="#7a5a3c" stroke-width="5"/><circle cx="120" cy="650" r="32" fill="#4f9a55"/></g><g class="tree" style="--i:9"><path d="M1345 655v40" stroke="#7a5a3c" stroke-width="5"/><circle cx="1345" cy="655" r="30" fill="#2f7a41"/></g><g class="tree" style="--i:10"><path d="M290 660v40" stroke="#7a5a3c" stroke-width="5"/><circle cx="290" cy="660" r="30" fill="#3f8449"/></g><g class="tree" style="--i:11"><path d="M1170 660v42" stroke="#7a5a3c" stroke-width="5"/><circle cx="1170" cy="660" r="32" fill="#4f9a55"/></g><g class="tree" style="--i:12"><path d="M985 700v34" stroke="#7a5a3c" stroke-width="5"/><circle cx="985" cy="700" r="24" fill="#2f7a41"/></g><g class="tree" style="--i:13"><path d="M60 720v36" stroke="#7a5a3c" stroke-width="5"/><circle cx="60" cy="720" r="26" fill="#3f8449"/></g><g class="tree" style="--i:14"><path d="M1110 725v34" stroke="#7a5a3c" stroke-width="5"/><circle cx="1110" cy="725" r="24" fill="#4f9a55"/></g><g class="tree" style="--i:15"><path d="M240 730v34" stroke="#7a5a3c" stroke-width="5"/><circle cx="240" cy="730" r="24" fill="#2f7a41"/></g><g class="tree" style="--i:16"><path d="M1300 730v36" stroke="#7a5a3c" stroke-width="5"/><circle cx="1300" cy="730" r="26" fill="#3f8449"/></g>
+  <g transform="translate(243 530) scale(.55)">  <path d="M330 420C400 360 420 300 470 268L520 240 560 246 600 226 700 222 760 236 800 232 850 262C890 300 930 350 1010 420Z" fill="#7f9f86"/>
   <path d="M470 268L500 330 486 420H330C400 360 420 300 470 268ZM600 226L628 300 600 420H540L566 320ZM800 232L786 320 826 420H1010C930 350 890 300 850 262Z" fill="#6d8f77"/>
   <path d="M516 248V186h7.4v9h7.4v-9h7.4v9h7.4v-9h7.4v9h7.4v-9h7.4v9h7.4v-9h7.4v9h7.4v-9h7.4v9h7.4v-9h7.4V248Z" fill="#a8bfa2"/>
   <path d="M600 236V150h6.9v9h6.9v-9h6.9v9h6.9v-9h6.9v9h6.9v-9h6.9v9h6.9v-9h6.9V236Z" fill="#b7cbaf"/>
@@ -289,101 +381,23 @@
   <path d="M752 240V190h7.3v9h7.3v-9h7.3v9h7.3v-9h7.3v9h7.3v-9h7.3v9h7.3v-9h7.3V240Z" fill="#b7cbaf"/>
   <path d="M672 172 690 140H734L752 172Z" fill="#8eaa8f"/><path d="M526 186 542 162H576L592 186Z" fill="#8eaa8f"/>
   <g fill="#6d8f77"><rect x="532" y="208" width="7" height="13" rx="3"/><rect x="552" y="208" width="7" height="13" rx="3"/><rect x="572" y="208" width="7" height="13" rx="3"/><rect x="614" y="172" width="7" height="13" rx="3"/><rect x="640" y="172" width="7" height="13" rx="3"/><rect x="627" y="196" width="7" height="13" rx="3"/><rect x="676" y="194" width="7" height="13" rx="3"/><rect x="698" y="194" width="7" height="13" rx="3"/><rect x="720" y="194" width="7" height="13" rx="3"/><rect x="742" y="194" width="7" height="13" rx="3"/><rect x="768" y="210" width="7" height="13" rx="3"/><rect x="790" y="210" width="7" height="13" rx="3"/></g>
-  <path d="M631 150V104" stroke="#4d6b57" stroke-width="3"/><path class="flag" d="M631 104h38v23h-38z" fill="#1d4fa0"/><path class="flag" d="M631 104l38 23M669 104l-38 23" stroke="#fffdf4" stroke-width="4"/>
+  <path d="M631 150V104" stroke="#4d6b57" stroke-width="3"/><path class="flag" d="M631 104h38v23h-38z" fill="#1d4fa0"/><path class="flag" d="M631 104l38 23M669 104l-38 23" stroke="#fffdf4" stroke-width="4"/></g>
+  <g class="tram"><rect x="0" y="486" width="210" height="36" rx="12" fill="#fffdf4" stroke="#8d8573" stroke-width="2"/><path d="M1 510H209" stroke="#a3302c" stroke-width="7"/><g fill="#28566b"><rect x="12" y="491" width="26" height="13" rx="3"/><rect x="44" y="491" width="26" height="13" rx="3"/><rect x="76" y="491" width="26" height="13" rx="3"/><rect x="108" y="491" width="26" height="13" rx="3"/><rect x="140" y="491" width="26" height="13" rx="3"/><rect x="172" y="491" width="26" height="13" rx="3"/></g></g>
+  <path class="route" d="M1100 470H936V358H836"/>
+  <g class="stop"><circle class="ping" cx="1100" cy="470" r="13"/><circle cx="1100" cy="470" r="13" fill="#1d4fa0" stroke="#fffdf4" stroke-width="4"/></g>
+  <g class="names">
+    <text x="632" y="103">George Street</text>
+    <text x="730" y="374" class="rose-name">Rose Street</text>
+    <text x="730" y="477">Princes Street</text>
+    <text x="1122" y="478" class="left">Tram stop</text>
+    <text transform="translate(524 226) rotate(-90)" y="8">Castle Street</text>
+    <text transform="translate(936 226) rotate(-90)" y="8">Frederick Street</text>
+    <text transform="translate(1348 226) rotate(-90)" y="8">Hanover Street</text>
+    <text transform="translate(112 226) rotate(-90)" y="8">Charlotte Street</text>
+    <text x="860" y="575" class="park">Princes Street Gardens</text>
+    <text x="870" y="690" class="park">Edinburgh Castle</text>
   </g>
-  <g data-depth=".12">
-  <ellipse cx="-20" cy="338" rx="29" ry="33" fill="#2f7a41"/>
-  <ellipse cx="19" cy="338" rx="27" ry="31" fill="#4f9a55"/>
-  <ellipse cx="56" cy="338" rx="32" ry="36" fill="#3f8449"/>
-  <ellipse cx="98" cy="338" rx="28" ry="32" fill="#2f7a41"/>
-  <ellipse cx="136" cy="338" rx="27" ry="30" fill="#4f9a55"/>
-  <ellipse cx="172" cy="338" rx="32" ry="36" fill="#3f8449"/>
-  <ellipse cx="215" cy="338" rx="40" ry="45" fill="#66ab5f"/>
-  <ellipse cx="268" cy="338" rx="38" ry="43" fill="#4f9a55"/>
-  <ellipse cx="319" cy="338" rx="37" ry="43" fill="#66ab5f"/>
-  <ellipse cx="369" cy="338" rx="29" ry="33" fill="#2f7a41"/>
-  <ellipse cx="408" cy="338" rx="34" ry="39" fill="#3f8449"/>
-  <ellipse cx="454" cy="338" rx="30" ry="34" fill="#66ab5f"/>
-  <ellipse cx="494" cy="338" rx="28" ry="32" fill="#2f7a41"/>
-  <ellipse cx="532" cy="338" rx="27" ry="31" fill="#3f8449"/>
-  <ellipse cx="568" cy="338" rx="29" ry="33" fill="#66ab5f"/>
-  <ellipse cx="607" cy="338" rx="40" ry="46" fill="#2f7a41"/>
-  <ellipse cx="661" cy="338" rx="38" ry="44" fill="#3f8449"/>
-  <ellipse cx="712" cy="338" rx="38" ry="44" fill="#66ab5f"/>
-  <ellipse cx="764" cy="338" rx="38" ry="43" fill="#4f9a55"/>
-  <ellipse cx="814" cy="338" rx="28" ry="33" fill="#66ab5f"/>
-  <ellipse cx="853" cy="338" rx="30" ry="35" fill="#2f7a41"/>
-  <ellipse cx="894" cy="338" rx="35" ry="40" fill="#4f9a55"/>
-  <ellipse cx="941" cy="338" rx="37" ry="42" fill="#66ab5f"/>
-  <ellipse cx="991" cy="338" rx="39" ry="44" fill="#2f7a41"/>
-  <ellipse cx="1043" cy="338" rx="39" ry="45" fill="#3f8449"/>
-  <ellipse cx="1095" cy="338" rx="27" ry="31" fill="#2f7a41"/>
-  <ellipse cx="1132" cy="338" rx="35" ry="40" fill="#4f9a55"/>
-  <ellipse cx="1178" cy="338" rx="36" ry="41" fill="#66ab5f"/>
-  <ellipse cx="1227" cy="338" rx="33" ry="38" fill="#2f7a41"/>
-  <ellipse cx="1272" cy="338" rx="28" ry="32" fill="#3f8449"/>
-  <ellipse cx="1310" cy="338" rx="33" ry="38" fill="#66ab5f"/>
-  <ellipse cx="1354" cy="338" rx="27" ry="31" fill="#2f7a41"/>
-  <ellipse cx="1390" cy="338" rx="40" ry="46" fill="#4f9a55"/>
-  <ellipse cx="1444" cy="338" rx="39" ry="45" fill="#66ab5f"/>
-  <ellipse cx="-20" cy="362" rx="28" ry="32" fill="#4f9a55"/>
-  <ellipse cx="18" cy="362" rx="25" ry="29" fill="#3f8449"/>
-  <ellipse cx="51" cy="362" rx="32" ry="37" fill="#66ab5f"/>
-  <ellipse cx="95" cy="362" rx="28" ry="32" fill="#4f9a55"/>
-  <ellipse cx="133" cy="362" rx="32" ry="37" fill="#3f8449"/>
-  <ellipse cx="176" cy="362" rx="32" ry="36" fill="#66ab5f"/>
-  <ellipse cx="219" cy="362" rx="27" ry="32" fill="#4f9a55"/>
-  <ellipse cx="256" cy="362" rx="26" ry="30" fill="#3f8449"/>
-  <ellipse cx="292" cy="362" rx="29" ry="33" fill="#66ab5f"/>
-  <ellipse cx="330" cy="362" rx="26" ry="30" fill="#2f7a41"/>
-  <ellipse cx="366" cy="362" rx="23" ry="26" fill="#4f9a55"/>
-  <ellipse cx="397" cy="362" rx="25" ry="29" fill="#3f8449"/>
-  <ellipse cx="430" cy="362" rx="31" ry="36" fill="#66ab5f"/>
-  <ellipse cx="473" cy="362" rx="22" ry="25" fill="#4f9a55"/>
-  <ellipse cx="502" cy="362" rx="22" ry="25" fill="#3f8449"/>
-  <ellipse cx="531" cy="362" rx="29" ry="33" fill="#66ab5f"/>
-  <ellipse cx="570" cy="362" rx="25" ry="28" fill="#2f7a41"/>
-  <ellipse cx="603" cy="362" rx="28" ry="32" fill="#4f9a55"/>
-  <ellipse cx="640" cy="362" rx="27" ry="31" fill="#3f8449"/>
-  <ellipse cx="677" cy="362" rx="25" ry="29" fill="#66ab5f"/>
-  <ellipse cx="711" cy="362" rx="34" ry="39" fill="#2f7a41"/>
-  <ellipse cx="756" cy="362" rx="23" ry="27" fill="#3f8449"/>
-  <ellipse cx="788" cy="362" rx="26" ry="30" fill="#66ab5f"/>
-  <ellipse cx="823" cy="362" rx="24" ry="27" fill="#2f7a41"/>
-  <ellipse cx="855" cy="362" rx="29" ry="33" fill="#4f9a55"/>
-  <ellipse cx="894" cy="362" rx="24" ry="28" fill="#3f8449"/>
-  <ellipse cx="927" cy="362" rx="25" ry="29" fill="#66ab5f"/>
-  <ellipse cx="962" cy="362" rx="30" ry="35" fill="#4f9a55"/>
-  <ellipse cx="1003" cy="362" rx="25" ry="29" fill="#3f8449"/>
-  <ellipse cx="1036" cy="362" rx="28" ry="32" fill="#66ab5f"/>
-  <ellipse cx="1074" cy="362" rx="32" ry="37" fill="#2f7a41"/>
-  <ellipse cx="1118" cy="362" rx="22" ry="26" fill="#3f8449"/>
-  <ellipse cx="1148" cy="362" rx="22" ry="25" fill="#66ab5f"/>
-  <ellipse cx="1178" cy="362" rx="24" ry="27" fill="#66ab5f"/>
-  <ellipse cx="1210" cy="362" rx="31" ry="35" fill="#4f9a55"/>
-  <ellipse cx="1251" cy="362" rx="29" ry="33" fill="#3f8449"/>
-  <ellipse cx="1290" cy="362" rx="24" ry="28" fill="#66ab5f"/>
-  <ellipse cx="1322" cy="362" rx="25" ry="29" fill="#2f7a41"/>
-  <ellipse cx="1356" cy="362" rx="23" ry="27" fill="#4f9a55"/>
-  <ellipse cx="1388" cy="362" rx="27" ry="31" fill="#3f8449"/>
-  <ellipse cx="1424" cy="362" rx="22" ry="25" fill="#66ab5f"/>
-  <ellipse cx="1453" cy="362" rx="30" ry="34" fill="#2f7a41"/>
-  <rect x="-20" y="362" width="1480" height="60" fill="#3f8449"/></g>
-  <rect y="384" width="1440" height="70" fill="#c9bfa6"/><path d="M0 416H1440" stroke="#a79c82" stroke-width="2"/>
-  <g class="tram"><rect width="216" height="36" y="378" rx="10" fill="#fffdf4"/><rect y="402" width="216" height="8" fill="#a3302c"/><g transform="translate(0 376)" fill="#2d5a68"><rect x="12" y="8" width="19" height="13" rx="2"/><rect x="37" y="8" width="19" height="13" rx="2"/><rect x="62" y="8" width="19" height="13" rx="2"/><rect x="87" y="8" width="19" height="13" rx="2"/><rect x="112" y="8" width="19" height="13" rx="2"/><rect x="137" y="8" width="19" height="13" rx="2"/><rect x="162" y="8" width="19" height="13" rx="2"/><rect x="187" y="8" width="19" height="13" rx="2"/></g><path d="M96 378 108 366 120 378" fill="none" stroke="#4d6b57" stroke-width="2"/></g>
-  <g>
-  <rect x="-30" y="455" width="138" height="105" fill="#dcc9a0"/><path d="M-34 455h146v-8h-146z" fill="#a58c62"/><path d="M-24 447l14-20h98l14 20z" fill="#5d6f68"/><rect x="70" y="411" width="16" height="28" fill="#a58c62"/><rect x="-16" y="467" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="30" y="467" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="76" y="467" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="-22" y="506" width="122" height="54" fill="#34505e"/><rect x="-14" y="520" width="84" height="30" fill="#d9e6dd"/><rect x="76" y="518" width="17" height="42" fill="#33453c"/>
-  <rect x="108" y="468" width="120" height="92" fill="#cdb688"/><path d="M104 468h128v-8h-128z" fill="#a58c62"/><path d="M114 460l14-20h80l14 20z" fill="#5d6f68"/><rect x="190" y="424" width="16" height="28" fill="#a58c62"/><rect x="119" y="480" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="159" y="480" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="199" y="480" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="116" y="506" width="104" height="54" fill="#7a3b3b"/><rect x="124" y="520" width="66" height="30" fill="#d9e6dd"/><rect x="196" y="518" width="17" height="42" fill="#33453c"/>
-  <rect x="228" y="449" width="150" height="111" fill="#e3d4b2"/><path d="M224 449h158v-8h-158z" fill="#a58c62"/><path d="M234 441l14-20h110l14 20z" fill="#5d6f68"/><rect x="340" y="405" width="16" height="28" fill="#a58c62"/><rect x="244" y="461" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="294" y="461" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="344" y="461" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="236" y="506" width="134" height="54" fill="#4c4a6b"/><rect x="244" y="520" width="96" height="30" fill="#d9e6dd"/><rect x="346" y="518" width="17" height="42" fill="#33453c"/>
-  <rect x="378" y="463" width="112" height="97" fill="#c4aa7d"/><path d="M374 463h120v-8h-120z" fill="#a58c62"/><path d="M384 455l14-20h72l14 20z" fill="#5d6f68"/><rect x="452" y="419" width="16" height="28" fill="#a58c62"/><rect x="397" y="475" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="453" y="475" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="386" y="506" width="96" height="54" fill="#8a6a34"/><rect x="394" y="520" width="58" height="30" fill="#d9e6dd"/><rect x="458" y="518" width="17" height="42" fill="#33453c"/>
-  <rect x="490" y="455" width="126" height="105" fill="#dcc9a0"/><path d="M486 455h134v-8h-134z" fill="#a58c62"/><path d="M496 447l14-20h86l14 20z" fill="#5d6f68"/><rect x="578" y="411" width="16" height="28" fill="#a58c62"/><rect x="502" y="467" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="544" y="467" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="586" y="467" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="498" y="506" width="110" height="54" fill="#3c5d57"/><rect x="506" y="520" width="72" height="30" fill="#d9e6dd"/><rect x="584" y="518" width="17" height="42" fill="#33453c"/>
-  <path d="M616 560 640 420H668L690 560Z" fill="#c9bfa6"/>
-  <rect x="946" y="462" width="130" height="98" fill="#cdb688"/><path d="M942 462h138v-8h-138z" fill="#a58c62"/><path d="M952 454l14-20h90l14 20z" fill="#5d6f68"/><rect x="1038" y="418" width="16" height="28" fill="#a58c62"/><rect x="959" y="474" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="1002" y="474" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="1045" y="474" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="954" y="506" width="114" height="54" fill="#6b3f52"/><rect x="962" y="520" width="76" height="30" fill="#d9e6dd"/><rect x="1044" y="518" width="17" height="42" fill="#33453c"/>
-  <rect x="1076" y="448" width="146" height="112" fill="#e3d4b2"/><path d="M1072 448h154v-8h-154z" fill="#a58c62"/><path d="M1082 440l14-20h106l14 20z" fill="#5d6f68"/><rect x="1184" y="404" width="16" height="28" fill="#a58c62"/><rect x="1091" y="460" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="1140" y="460" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="1189" y="460" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="1084" y="506" width="130" height="54" fill="#34505e"/><rect x="1092" y="520" width="92" height="30" fill="#d9e6dd"/><rect x="1190" y="518" width="17" height="42" fill="#33453c"/>
-  <rect x="1222" y="466" width="116" height="94" fill="#c4aa7d"/><path d="M1218 466h124v-8h-124z" fill="#a58c62"/><path d="M1228 458l14-20h76l14 20z" fill="#5d6f68"/><rect x="1300" y="422" width="16" height="28" fill="#a58c62"/><rect x="1232" y="478" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="1271" y="478" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="1310" y="478" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="1230" y="506" width="100" height="54" fill="#7a3b3b"/><rect x="1238" y="520" width="62" height="30" fill="#d9e6dd"/><rect x="1306" y="518" width="17" height="42" fill="#33453c"/>
-  <rect x="1338" y="454" width="140" height="106" fill="#dcc9a0"/><path d="M1334 454h148v-8h-148z" fill="#a58c62"/><path d="M1344 446l14-20h100l14 20z" fill="#5d6f68"/><rect x="1440" y="410" width="16" height="28" fill="#a58c62"/><rect x="1352" y="466" width="18" height="27" fill="#5c7f84" stroke="#fffdf4" stroke-width="3"/><rect x="1399" y="466" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="1446" y="466" width="18" height="27" fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"/><rect x="1346" y="506" width="124" height="54" fill="#4c4a6b"/><rect x="1354" y="520" width="86" height="30" fill="#d9e6dd"/><rect x="1446" y="518" width="17" height="42" fill="#33453c"/>
-  </g>
-  <g class="cafe"><rect x="690" y="372" width="256" height="188" fill="#d8c8a5"/><path d="M684 372h268v-10h-268z" fill="#a58c62"/><path d="M698 362l16-24h208l16 24z" fill="#5d6f68"/><rect x="888" y="322" width="20" height="30" fill="#a58c62"/>
+  <g class="shop"><g transform="translate(76 -118) scale(.8)"><g class="cafe"><rect x="690" y="372" width="256" height="188" fill="#d8c8a5"/><path d="M684 372h268v-10h-268z" fill="#a58c62"/><path d="M698 362l16-24h208l16 24z" fill="#5d6f68"/><rect x="888" y="322" width="20" height="30" fill="#a58c62"/>
 <g fill="#ffe9a3" stroke="#fffdf4" stroke-width="3"><rect x="716" y="384" width="22" height="30"/><rect x="766" y="384" width="22" height="30"/><rect x="848" y="384" width="22" height="30"/><rect x="898" y="384" width="22" height="30"/></g>
 <path d="M694 560V452C694 420 942 420 942 452V560Z" fill="#1f5537"/>
 <text x="818" y="462" text-anchor="middle" class="shop-sign">RAINFOREST</text>
@@ -391,23 +405,42 @@
 <path d="M756 480C780 494 800 478 824 486S880 496 930 480" fill="none" stroke="#2f7a41" stroke-width="5"/>
 <g fill="#2f7a41"><circle cx="772" cy="489" r="5"/><circle cx="798" cy="485" r="5"/><circle cx="836" cy="490" r="5"/><circle cx="866" cy="493" r="5"/><circle cx="902" cy="489" r="5"/></g>
 <g class="cafe-lights" fill="#fff3c0"><circle cx="784" cy="500" r="4"/><circle cx="816" cy="497" r="4"/><circle cx="850" cy="502" r="4"/><circle cx="884" cy="502" r="4"/><circle cx="914" cy="497" r="4"/></g>
-<path d="M866 550v-26c0-8 46-8 46 0v26z" fill="#fffdf4"/><path d="M872 536h34" stroke="#bf8c4d" stroke-width="5"/></g>
-  <rect y="560" width="1440" height="40" fill="#8a6a60"/><path d="M0 562H1440" stroke="#745649" stroke-width="4"/>
-  <g class="yellow"><use href="#chair" x="752" y="540" width="19" height="38"/><use href="#table" x="764" y="546" width="32" height="32"/><use href="#chair" x="789" y="540" width="19" height="38"/></g>
-  <g class="mint"><use href="#chair" x="816" y="540" width="19" height="38"/><use href="#table" x="828" y="546" width="32" height="32"/><use href="#chair" x="853" y="540" width="19" height="38"/></g>
-  <g class="blue"><use href="#chair" x="880" y="540" width="19" height="38"/><use href="#table" x="892" y="546" width="32" height="32"/><use href="#chair" x="917" y="540" width="19" height="38"/></g>
-  <g class="scene-pin"><path d="M818 336C796 304 786 292 786 274A32 32 0 0 1 850 274C850 292 840 304 818 336Z" fill="#1f5537"/><circle cx="818" cy="273" r="13" fill="#f4cf1d"/></g>
-  <g class="scene-text"><text x="690" y="112">Edinburgh Castle</text><text x="470" y="352">Princes Street Gardens</text><text x="470" y="412">Princes Street</text><text x="652" y="512" text-anchor="middle" class="small">Frederick St</text><text x="480" y="588" class="on-stone">Rose Street</text></g>
+<path d="M866 550v-26c0-8 46-8 46 0v26z" fill="#fffdf4"/><path d="M872 536h34" stroke="#bf8c4d" stroke-width="5"/></g></g>
+    <g class="steam" fill="none" stroke="#fffdf4" stroke-width="5" stroke-linecap="round"><path d="M790 138c-8-9 8-15 0-26"/><path d="M806 138c-8-9 8-15 0-26"/></g>
+    <g class="yellow"><use href="#chair" x="664" y="308" width="17" height="34"/><use href="#table" x="675" y="313" width="28" height="29"/><use href="#chair" x="697" y="308" width="17" height="34"/></g>
+    <g class="mint"><use href="#chair" x="722" y="308" width="17" height="34"/><use href="#table" x="733" y="313" width="28" height="29"/><use href="#chair" x="755" y="308" width="17" height="34"/></g>
+    <g class="blue"><use href="#chair" x="780" y="308" width="17" height="34"/><use href="#table" x="791" y="313" width="28" height="29"/><use href="#chair" x="813" y="308" width="17" height="34"/></g>
+  </g>
+  <g transform="translate(34 0)"><g class="scene-pin"><path d="M730 152C704 116 692 102 692 80A38 38 0 0 1 768 80C768 102 756 116 730 152Z" fill="#1f5537" stroke="#fffdf4" stroke-width="4"/><circle cx="730" cy="79" r="15" fill="#f4cf1d"/></g></g>
+  <g class="scene-bird" id="scene-bird"><animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;.43;.73;1;1" keyTimes="0;.08;.38;.6;.8;1" path="M1100 470H936V358H836"/></g>
   </svg>
 </main>
 
 <footer class="foot">
-  <div class="wrap">
+  <div class="wrap foot-top">
+    <div>
+      <p class="foot-title">The Rainforest Edinburgh</p>
+      <p>111 Rose Street, Edinburgh EH2 3DT</p>
+      <p>Monday to Saturday 9am to 5.30pm<br>Sunday 10am to 4pm</p>
+    </div>
+    <nav aria-label="Footer">
+      <a href="./">Home</a>
+      <a href="menu.html">Menu</a> <a href="events.html">Events</a> <a href="about.html">About us</a> <a href="contact.html">Contact</a>
+    </nav>
+    <ul class="social" role="list">
+      <li><a href="https://wa.me/447828260041" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a></li>
+      <li><a href="https://www.instagram.com/rainforestedinburgh/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-instagram"/></svg>Instagram</a></li>
+      <li><a href="https://www.facebook.com/p/The-Rainforest-Edinburgh-61588071131872/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-facebook"/></svg>Facebook</a></li>
+    </ul>
+  </div>
+  <div class="wrap foot-end">
     <p>© <span id="year">2026</span> The Rainforest Edinburgh</p>
     <button type="button" id="motion" hidden>Pause animation</button>
     <a href="#top">Back to top</a>
   </div>
 </footer>
+
+<a class="wa" href="https://wa.me/447828260041" target="_blank" rel="noopener" aria-label="Message us on WhatsApp"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>WhatsApp</span></a>
 
 <div class="guide" id="guide" aria-hidden="true"></div>
 <svg class="climber" id="climber" viewBox="0 0 80 900" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M26 910C70 820-6 760 30 670S64 540 26 450 2 320 36 230 60 100 24 0"/></svg>
